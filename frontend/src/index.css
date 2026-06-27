@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-950 text-zinc-200 font-body antialiased;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(61, 232, 201, 0.08), transparent 45%),
+    linear-gradient(rgba(61, 232, 201, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 232, 201, 0.05) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #262c38;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384151;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(248, 113, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); }
+}
+.cycle-pulse {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+:focus-visible {
+  outline: 2px solid #3DE8C9;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycle-pulse, .fade-up {
+    animation: none !important;
+  }
+}
